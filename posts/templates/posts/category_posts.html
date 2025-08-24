@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Категория: {{ category.name }}{% endblock %}
+
+{% block content %}
+<h1>Посты в категории "{{ category.name }}"</h1>
+{% for post in posts %}
+    <h2><a href="{% url 'post_detail' post.id %}">{{ post.title }}</a></h2>
+{% empty %}
+    <p>Нет постов в этой категории</p>
+{% endfor %}
+{% endblock %}
